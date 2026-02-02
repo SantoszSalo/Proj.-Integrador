@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/projLogin.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Entrar</h2>
+
+    {% with mensagens = get_flashed_messages() %}
+        {% if mensagens %}
+            <div class="mensagens">
+                {% for msg in mensagens %}
+                    <p>{{ msg }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form action="/login" method="POST" class="form">
+
+        <label>Matrícula:</label>
+        <input type="text" name="matricula" required>
+
+        <label>Senha:</label>
+        <input type="password" name="senha" required>
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <a class="cadastro" href="/cadastro">Não tem conta? Cadastre-se</a>
+</div>
+
+</body>
+</html>

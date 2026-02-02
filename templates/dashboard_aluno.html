@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/projDashboard.css') }}">
+</head>
+<body>
+
+    <!-- Mensagem temporária -->
+    <div class="msg-temp">
+        Login realizado com sucesso!
+    </div>
+
+    <div class="container">
+        <h2>Bem-vindo(a), <span class="nome">{{ nome }}</span>!</h2>
+
+        <!-- BOTÕES -->
+        <div class="botoes">
+            <a class="btn" href="{{ url_for('sobre') }}">Sobre nós</a>
+            <a class="btn btn-sair" href="{{ url_for('logout') }}">Sair</a>
+        </div>
+
+        <!-- TREINOS DO ALUNO -->
+        <div class="treinos">
+            <h3>Meus treinos</h3>
+
+            {% if treinos %}
+                <table class="tabela-treinos">
+                    <thead>
+                        <tr>
+                            <th>Treino</th>
+                            <th>Descrição</th>
+                            <th>Duração</th>
+                            <th>Concluído</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for treino in treinos %}
+                        <tr>
+                            <td>{{ treino.nome }}</td>
+                            <td>{{ treino.descricao }}</td>
+                            <td>{{ treino.duracao }} min</td>
+                            <td class="check-coluna">
+
+                                <!-- FORM PARA CONCLUIR TREINO -->
+                                <form action="{{ url_for('concluir_treino') }}" method="POST">
+                                    <input type="hidden" name="treino_id" value="{{ treino.id }}">
+
+                                    <input
+                                        type="checkbox"
+                                        name="concluido"
+                                        onchange="this.form.submit()"
+                                        {% if treino.concluido %}checked{% endif %}
+                                    >
+                                </form>
+
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="sem-treino">Você ainda não recebeu nenhum treino.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

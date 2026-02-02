@@ -1,0 +1,230 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===== BODY ===== */
+body {
+    background: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    width: 100%;
+    max-width: 900px;
+}
+
+/* ===== TÍTULOS ===== */
+h1 {
+    text-align: center;
+    color: #1e7f32;
+    margin-bottom: 10px;
+}
+
+.bem-vindo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* ===== CARD CRIAR TREINO ===== */
+.card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    margin-bottom: 40px;
+}
+
+.card h2 {
+    margin-bottom: 20px;
+    color: #1e7f32;
+}
+
+/* ===== FORM TREINO ===== */
+.form-treino {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-treino input,
+.form-treino textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.form-treino input:focus,
+.form-treino textarea:focus {
+    outline: none;
+    border-color: #2f9e41;
+}
+
+.form-treino textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* ===== SELEÇÃO DE ALUNOS ===== */
+.form-treino h3 {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color: #1e7f32;
+}
+
+/* ===== SELECIONAR TODOS ===== */
+.selecionar-todos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 10px 0;
+}
+
+/* ===== CHECKBOX ===== */
+.form-treino input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* ===== LISTA CHECKBOX ===== */
+.lista-checkbox {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    background: #f4f6f8;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.lista-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* ===== BOTÃO ENVIAR TREINO ===== */
+.form-treino button {
+    margin-top: 20px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    background-color: #2f9e41;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-treino button:hover {
+    background-color: #1e7f32;
+}
+
+/* ===== CARD DO ALUNO ===== */
+.card-aluno {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    margin-bottom: 30px;
+}
+
+.card-aluno h2 {
+    margin-bottom: 5px;
+    color: #1e7f32;
+}
+
+.card-aluno .matricula {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.vazio {
+    color: #999;
+}
+
+/* ===== TABELA DE TREINOS ===== */
+.tabela-treinos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabela-treinos th {
+    background-color: #2f9e41;
+    color: white;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabela-treinos td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.tabela-treinos tr:hover {
+    background-color: #f0f6f2;
+}
+
+/* ===== STATUS ===== */
+.status {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.status.concluido {
+    background-color: #e6f4ea;
+    color: #1e7f32;
+}
+
+.status.pendente {
+    background-color: #fdecea;
+    color: #b71c1c;
+}
+
+/* ===== BOTÕES INFERIORES ===== */
+.botoes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 20px;
+    background: #2f9e41;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #1e7f32;
+}
+
+.btn-sair {
+    background: #dc3545;
+}
+
+.btn-sair:hover {
+    background: #b42a38;
+}

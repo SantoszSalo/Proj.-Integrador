@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard do Treinador</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/projDashboardTreinador.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Dashboard do Treinador</h1>
+    <p class="bem-vindo">Bem-vindo, <strong>{{ nome }}</strong></p>
+
+    <!-- FORMULÁRIO DE CRIAR TREINO -->
+    <div class="card">
+        <h2>Criar novo treino</h2>
+
+        <form class="form-treino" method="POST" action="{{ url_for('criar_treino') }}">
+
+            <input type="text" name="nome" placeholder="Nome do treino" required>
+
+            <textarea name="descricao" placeholder="Descrição do treino" required></textarea>
+
+            <input type="number" name="duracao" placeholder="Duração (minutos)" required>
+
+            <h3>Selecionar alunos</h3>
+
+            <label class="selecionar-todos">
+                <input type="checkbox" id="checkTodos">
+                Selecionar todos
+            </label>
+
+            <div class="lista-checkbox">
+                {% for aluno in alunos %}
+                    <label>
+                        <input type="checkbox" name="alunos" value="{{ aluno.id }}">
+                        {{ aluno.nome }} ({{ aluno.matricula }})
+                    </label>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn">Enviar treino</button>
+        </form>
+    </div>
+
+    <!-- LISTA DE ALUNOS E TREINOS -->
+    {% for aluno in alunos %}
+    <div class="card-aluno">
+
+        <h2>{{ aluno.nome }}</h2>
+        <p class="matricula">Matrícula: {{ aluno.matricula }}</p>
+
+        {% if aluno.treinos %}
+            <table class="tabela-treinos">
+                <thead>
+                    <tr>
+                        <th>Treino</th>
+                        <th>Descrição</th>
+                        <th>Duração</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for treino in aluno.treinos %}
+                    <tr>
+                        <td>{{ treino.nome }}</td>
+                        <td>{{ treino.descricao }}</td>
+                        <td>{{ treino.duracao }} min</td>
+                        <td>
+                            {% if treino.concluido %}
+                                <span class="status concluido">Concluído</span>
+                            {% else %}
+                                <span class="status pendente">Pendente</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="vazio">Nenhum treino atribuído.</p>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <!-- BOTÕES -->
+    <div class="botoes">
+        <a class="btn" href="{{ url_for('sobre') }}">Sobre nós</a>
+        <a class="btn btn-sair" href="{{ url_for('logout') }}">Sair</a>
+    </div>
+
+</div>
+
+<!-- JS SELECIONAR TODOS -->
+<script>
+    const checkTodos = document.getElementById("checkTodos");
+    const checkboxes = document.querySelectorAll('input[name="alunos"]');
+
+    checkTodos.addEventListener("change", function () {
+        checkboxes.forEach(cb => cb.checked = this.checked);
+    });
+</script>
+
+</body>
+</html>

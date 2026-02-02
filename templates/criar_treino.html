@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Treino</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/projTreino.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Criar Treino</h1>
+
+    <form method="POST">
+
+        <label>Nome do treino</label>
+        <input type="text" name="nome" required>
+
+        <label>Descrição</label>
+        <textarea name="descricao" rows="4" required></textarea>
+
+        <label>Duração (minutos)</label>
+        <input type="number" name="duracao" required>
+
+        <h2>Selecionar alunos</h2>
+
+        <div class="selecionar-todos">
+            <input type="checkbox" id="todos" onclick="toggleTodos(this)">
+            <label for="todos">Selecionar todos</label>
+        </div>
+
+        <div class="lista-alunos">
+            {% for aluno in alunos %}
+                <label class="aluno">
+                    <input type="checkbox" name="alunos" value="{{ aluno.id }}">
+                    {{ aluno.nome }} ({{ aluno.matricula }})
+                </label>
+            {% endfor %}
+        </div>
+
+        <button type="submit">Enviar treino</button>
+
+    </form>
+
+    <a class="voltar" href="{{ url_for('dashboard_treinador') }}">← Voltar</a>
+
+</div>
+
+<script>
+function toggleTodos(source) {
+    const checkboxes = document.querySelectorAll('input[name="alunos"]');
+    checkboxes.forEach(cb => cb.checked = source.checked);
+}
+</script>
+
+</body>
+</html>

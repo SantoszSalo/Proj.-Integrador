@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sobre Nós</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/projSobre.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1 class="titulo">Sobre o Projeto</h1>
+
+        <div class="card">
+            <h2>Sistema de Acompanhamento de Treinos de Voleibol</h2>
+            <p>
+                Com o avanço da tecnologia, atletas e treinadores têm buscado ferramentas digitais
+                para acompanhar seus resultados e otimizar treinos. No entanto, muitas plataformas
+                existentes são complexas ou voltadas para ambientes específicos.
+            </p>
+
+            <p>
+                Este projeto propõe um site acessível e intuitivo, focado em treinos de voleibol,
+                permitindo que qualquer pessoa, do atleta amador ao profissional, monitore seu 
+                progresso físico de forma prática e eficiente.
+            </p>
+        </div>
+
+        <h1 class="titulo">Desenvolvedores</h1>
+
+        <div class="devs-container">
+
+            <div class="dev-card">
+                <h3>Igor Lobato</h3>
+                <p>Desenvolvedor e responsável por lógica e arquitetura backend.</p>
+            </div>
+
+            <div class="dev-card">
+                <h3>Julyermesson Átila</h3>
+                <p>Designer e responsável pela estrutura visual e usabilidade.</p>
+            </div>
+
+            <div class="dev-card">
+                <h3>Salomão Santos</h3>
+                <p>Desenvolvedor e responsável pela implementação e integração geral.</p>
+            </div>
+
+        </div>
+
+{% if tipo == "aluno" %}
+    <a class="botao-voltar" href="{{ url_for('dashboard_aluno') }}">
+        Voltar ao início
+    </a>
+{% elif tipo == "treinador" %}
+    <a class="botao-voltar" href="{{ url_for('dashboard_treinador') }}">
+        Voltar ao início
+    </a>
+{% endif %}
+
+    </div>
+
+</body>
+</html>
